@@ -26,7 +26,7 @@ SW LifeCycle 전반을 책임지는 엔지니어로서 설계부터 운영 및 �
 
 
 <div class="my__contents">
-  담당업무: ci,cd 및 dev툴을 개발하였고, 로그 관제 시스템 구축 및 finops, scaleops, uptime, 노코드 html 플랫폼, mcp, n8n 등의 프로젝트를 진행했으며 프로젝트 상세 설명은 아래와 같습니다.
+  담당업무: ci,cd 및 dev툴을 개발하였고, 로그 관제 시스템 구축 및 finops, scaleops, uptime, html 공유 플랫폼, mcp, 업무 위키, n8n 등의 프로젝트를 진행했으며 프로젝트 상세 설명은 아래와 같습니다.
 </div>
 <br>
 
@@ -52,7 +52,7 @@ SW LifeCycle 전반을 책임지는 엔지니어로서 설계부터 운영 및 �
   </ul>
 
 <hr>
-  <h4>🧪 노코드 HTML 공유 플랫폼 개발</h4>
+  <h4>🧪 HTML 공유 플랫폼 개발</h4>
   <ul class="my__list">
     <li>🔑 상세설명</li>
     <ul>
@@ -83,6 +83,36 @@ SW LifeCycle 전반을 책임지는 엔지니어로서 설계부터 운영 및 �
     <li>🔧 사용기술</li>
     <ul>
       <li>typescript(node, react), mcp, zod, json schema, oauth, electron, aws bedrock, databricks, jira mcp sdk, notion mcp sdk</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 AI 스킬 · MCP 공유 플랫폼 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>구성원이 만든 Claude 스킬, MCP 서버, 크롬 확장을 사내에서 등록하고 공유하는 허브 구축 (버전 관리, 열람 권한, 설치 이력, 댓글)</li>
+      <li>데스크탑 앱(Electron)에서 스킬을 검색하고 버전을 골라 로컬 Claude 환경에 바로 설치할 수 있도록 구성</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), graphql, electron, claude code skills, mcp</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 업무 위키 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>Slack, Notion, 캘린더, Jira, GitHub에 흩어진 업무 흔적을 Claude 스킬이 모아 업무·대상·결정·반복 업무로 정리하는 개인 업무 위키 개발</li>
+      <li>개인 기록은 각자의 로컬에 두고, 사용자가 고른 업무만 데스크탑 앱을 통해 서버의 팀 위키로 올리는 구조로 설계</li>
+      <li>스킬이 반영 내용을 결정하고 서버는 형식 검증과 함께 스킬이 읽은 뒤 팀 위키가 바뀌었는지 확인하여, 팀 단위 락과 하나의 트랜잭션 안에서 모두 통과했을 때만 반영 (실패 시 아무것도 남기지 않음)</li>
+      <li>여러 이름으로 갈라진 같은 대상을 관리자가 합칠 수 있는 병합 기능과 반영 이력 제공</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), graphql, mysql, electron, claude code skills, notion api</li>
     </ul>
   </ul>
 
@@ -212,7 +242,6 @@ SW LifeCycle 전반을 책임지는 엔지니어로서 설계부터 운영 및 �
       <li>여러 서비스의 Kafka 컨슈머·프로듀서 처리 실패 메시지를 수집해 관리하는 사내 데드레터 시스템 유지보수 담당</li>
       <li>서비스별 Kafka 컨슈머 모듈과 데드레터 발행 흐름을 분석하여, 수집(DLQ 토픽) → 저장(MySQL) → 재발행 → 주기적 자동 재처리로 이어지는 전체 파이프라인 운영</li>
       <li>미처리 데드레터를 토픽·컨슈머 그룹·서비스 단위로 집계해 담당 팀 채널로 매일 알리는 기능을 추가하여, 방치되던 실패 메시지의 처리 책임을 팀 단위로 명확화</li>
-      <li>서비스 엔드포인트와 담당 팀 매핑, 조회 인덱스 추가 및 엔드포인트 수정 시 값이 잘못 저장되던 버그 수정</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
