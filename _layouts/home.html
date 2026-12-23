@@ -26,203 +26,230 @@ SW LifeCycle 전반을 책임지는 엔지니어로서 설계부터 운영 및 �
 
 
 <div class="my__contents">
-  담당업무: ci,cd 및 dev툴을 개발하였고, 로그 관제 시스템 구축 및 finops, scaleops, uptime, mcp, n8n 등의 프로젝트를 진행했으며 프로젝트 상세 설명은 아래와 같습니다.
+  담당업무: ci,cd 및 dev툴을 개발하였고, 로그 관제 시스템 구축 및 finops, scaleops, uptime, 노코드 html 플랫폼, mcp, n8n 등의 프로젝트를 진행했으며 프로젝트 상세 설명은 아래와 같습니다.
 </div>
 <br>
 
 <hr>
-  <h4>🧪 테스트 자동화 플랫폼 개발 </h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>Bitrise Webhook을 활용하여 빌드 완료 시 앱 아티팩트(.apk, .ipa)를 AWS Device Farm으로 자동 업로드하는 파이프라인을 구축하여 수동 작업 리소스 제거</li>
-      <li>GitHub API를 연동하여 특정 브랜치 및 커밋 데이터와 테스트 패키지를 매핑하고, 테스트 시점의 환경을 완벽하게 재현 및 추적 가능하도록 구현</li>
-      <li>로컬 실행 환경의 의존성을 제거하고 클라우드 기반 디바이스 팜으로 이전하여 테스트 성공률을 높였으며, 디바이스별 실행 로그 및 영상 기록을 대시보드 형태로 제공하여 디버깅 효율성 제공 </li>
-      <li>Python 기반 테스트 패키지의 동적 설정 주입 로직을 시스템화하여, 코드 변경 없이도 다양한 테스트 시나리오를 즉각적으로 적용할 수 있는 유연한 테스트 환경 구축</li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript(node, ract), bitrise, devicefarm, github, appium</li>
-    </ul>
-  </ul>
-
-  
-  <hr>
-<h4>🧪 n8n 워크플로우 자동화 플랫폼 구축</h4>
-<ul class="my__list">
-  <li>🔑 상세설명</li>
-  <ul>
-    <li>
-      n8n을 Webhook Pod / Workflow Pod / Main Pod을 분리 구성하고,<br>
-      AWS RDS 및 ElastiCache를 연동하여 상태 관리 및 실행 안정성 확보
-    </li>
-    <li>
-      Community Edition의 멀티테넌시 및 접근 제어 한계를 보완하기 위해,<br>
-      웹 인터페이스를 통해 팀 단위로 독립적인 n8n 인스턴스를 생성·관리할 수 있는 구조 설계
-    </li>
-    <li>
-      각 팀이 독립된 오너십을 가지고 운영할 수 있도록 네임스페이스 단위 리소스 분리 및 모니터링 체계 구축
-    </li>
-    <li>
-      Webhook Pod은 외부 Public Request를 수용해야 하므로,<br>
-      Path 기반 Allow 정책만 허용하도록 구성하고 전용 Proxy Pod을 통해 내부로 전달하는 보안 아키텍처 설계
-    </li>
-  </ul>
-  <li>🔧 사용기술</li>
-  <ul>
-    <li>
-      node (next.js), golang, typescript, n8n, aws rds, elasticache,<br>
-      eks, terraform,
-    </li>
-  </ul>
-</ul>
-
-
-<hr>
-  <h4>🧪 MCP 통합 플랫폼 개발 </h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>Jira API 및 자체 백오피스 데이터베이스를 MCP 서버와 통합하여, 실시간으로 사내 데이터를 확인하고 내부 데이터를 조회할 수 있는 환경 구축</li>
-      <li>MCP의 Tool 정의 시 활용되는 JSON Schema와 Zod 라이브러리 간의 호환성 문제를 해결하기 위해 오픈소스를 커스터마이징하여, 런타임 타입 안정성과 스키마 자동 생성 로직 강화</li>
-      <li>내부 문서를 임베딩하여 적재된 Vector DB와 코사인 유사도(Cosine Similarity) 기반의 탐색 로직을 MCP 서버에 연동하여 LLM 응답의 정확도와 최신성 확보 </li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript(node, ract), mcp, zod, json schema, jira mcp sdk, notion mcp sdk</li>
-    </ul>
-  </ul>
-
-  <hr>
-  <h4>🧪 ScaleOps 시스템 개발 </h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>Kubecost 데이터를 분석하여 CPU/Memory/Pod 수의 적정 수치를 추천(Recommendation)하고, 유휴 시간대 Pod 최소화를 통해 인프라 운영 비용 절감</li>
-      <li>분기·반기 및 정기 프로모션 트래픽을 대비한 예약형 스케일링 정책(Scheduled Scaling) 기능을 구현하여 서비스 가용성 확보</li>
-      <li>Scaling 및 Warm-up 과정에서의 Latency 변화를 모니터링하고, 시스템 안정성을 정량적으로 평가할 수 있는 지표 분석 기능 개발 </li>
-      <li>서비스별 통합 모니터링 및 장애 발생 시 원인 분석과 특정 엔드포인트의 확장이 가능한 관리 인터페이스 제공</li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript(react), golang, gorm, kubecost</li>
-    </ul>
-  </ul>
-
-  <hr>
-  <h4>🧪 Uptime 분석 시스템 개발 </h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>Headless Browser를 활용하여 실제 사용자 로그인 및 서비스 이용 과정을 시뮬레이션하고, 구간별 API 레이턴시 및 응답 유효성(Validation)을 체크하여 서비스 품질 확보</li>
-      <li>DFS를 통해 페이지 내부 링크와 리소스를 자동 크롤링하고, 동적 URL 및 GraphQL Endpoint와 Variables(Payload)를 자동으로 추출하여 모니터링 대상 체계화</li>
-      <li>수집된 데이터를 바탕으로 서비스별 가동률(Uptime) 및 응답 속도 트렌드를 시각화하여, 장애 발생 전 선제적인 성능 저하 감지 체계 마련 </li>
-      <li>수동으로 등록하기 어려운 수많은 API 접점들을 자동 탐색 환경으로 통합하여 모니터링 운영 공수 대폭 절감</li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript(react, node), Playwright (Browser Crawling)</li>
-    </ul>
-  </ul>
-
-  <hr>
-  <h4>🧪 FinOps CMDB 개발</h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>AWS Tagging API 및 Config를 활용하여 팀별·서비스별 자원 사용량을 분류하고, 실시간 비용 트래킹 대시보드 구축</li>
-      <li>DAU, GMV, Request Count와 AWS 비용을 연동하여, 매출 대비 인프라 효율성을 분석하고 비용 최적화(Right-sizing) 포인트 도출</li>
-      <li>Slack Bolt를 활용한 비용 이상 징후 알림 및 주간 비용 리포트 자동화로 인프라 관리 운영 공수 절감</li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript(react), golang, aws, aws config, aws-tagging-api, slack bolt</li>
-    </ul>
-  </ul>
-
-  <hr>
-  <h4>🧪 이벤트 대응 시스템 개발</h4>
-  <ul class="my__list">
-    </li>🔑 상세설명 </li>
-    <ul>
-      <li>트래픽 발생 후 확장되는 기존 HPA의 지연 문제를 해결하기 위해, Google Sheets/Calendar API를 활용한 이벤트 스케줄 기반의 사전 Scale-out 프로세스 정립 </li>
-      <li>운영팀(CRM, 프로모션)이 시트에 입력한 이벤트 데이터를 내부 서비스가 폴링하여 구글 캘린더와 동기화하고, 해당 시점에 맞춰 자동으로 Helm/ArgoCD를 제약 없이 제어하는 자동화 파이프라인 설계</li>
-      <li>대규모 스파이크성 접속 직전 자원을 선제적으로 확보함으로써 서비스 중단 및 레이턴시 급증을 방지하고, 이벤트 성공률 극대화</li>
-      <li>Slack 알림 연동을 통해 스케일링 수행 상태를 공유하고, 스케줄링된 작업의 정상 작동 여부를 실시간으로 모니터링</li>
-    </ul>
-    </li>🔧 사용기술 </li>
-    <ul>
-      <li>typescript, golang, google sheet api, slack, github action, argocd, helm, hpa</li>
-    </ul>
-  </ul>
-
-
-  <hr>
   <h4>🧪 msa 멀티 스테이징 및 ci cd 시스템 개발</h4>
   <ul class="my__list">
-    </li>🔑 상세설명 </li>
+    <li>🔑 상세설명</li>
     <ul>
       <li>수백 개의 마이크로서비스가 공존하는 환경에서, 전체 인프라 복제 없이 개별 개발자가 필요한 서비스만 독립적으로 배포 및 테스트할 수 있는 가상 스테이징 환경 구축</li>
-      <li>모든 MSA를 띄우는 기존 방식 대신, 개발 중인 특정 서비스만 전용 Namespace(Dev)에 띄우고 나머지는 공유 스테이징(Alpha)과 통신하게 하여 인프라 유지 비용을 파격적으로 절감</li>
-      <li>직접 구현한 Proxy Pod을 통해, 현재 Namespace에 배포된 서비스는 내부(K8s SRV Record 기반)로 호출하고, 없는 서비스는 공유 스테이징 환경으로 Bypass 하는 동적 라우팅 로직 설계</li>
-      <li>타 서비스와의 의존성 없이 독립적인 빌드/배포가 가능하도록 지원하여, 스테이징 환경 점유로 인한 개발 병목 현상 해소</li>
-      <li>Client-go와 CRD를 활용하여 개발자가 웹을 통해 손쉽게 전용 환경을 생성하고 CI/CD(GitHub Actions, ArgoCD)와 연동할 수 있는 인터페이스 구축</li>
+      <li>모든 MSA를 띄우는 기존 방식 대신, 개발 중인 특정 서비스만 전용 Namespace(Dev)에 띄우고 나머지는 공유 스테이징(Alpha)과 통신하게 하여 환경당 인프라 비용을 최소화</li>
+      <li>직접 구현한 Go Proxy Pod을 통해, 현재 Namespace에 배포된 서비스는 클러스터 내부 Service로 호출하고, 없는 서비스는 공유 스테이징 환경으로 Bypass 하는 동적 라우팅 로직 설계</li>
+      <li>서비스가 환경 이름으로 내부 호출 도메인을 구성하고 와일드카드 DNS와 Proxy가 이를 라우팅하도록 하여, 서비스 간 내부 호출까지 환경별로 격리</li>
+      <li>client-go로 ArgoCD Application을 직접 생성하여, 개발자가 웹에서 전용 환경을 만들고 CI/CD(GitHub Actions, ArgoCD)와 연동할 수 있는 인터페이스 구축</li>
+      <li>누적 2,000개 이상의 환경 생성, 상시 약 100개 환경 운영. 공유 스테이징을 시간표로 점유하던 구조를 없애 급한 배포도 QA를 거칠 수 있도록 개선</li>
+      <li>만료일 기반 자동 삭제, 야간·주말 자동 종료, 팀별 사용량 대시보드로 개발환경 비용 관리</li>
     </ul>
-    </li>🔧 사용기술 </li>
+    <li>🔧 사용기술</li>
     <ul>
-      <li>react, next, node, golang, github action, graphql, helm, argocd, client-go, k8s-api, cr, crd, eks, route53, go proxy, api gateway, slack api</li>
+      <li>react, next, node, golang, github action, graphql, helm, argocd, client-go, k8s-api, eks, route53, go proxy, slack api</li>
       <li><a href="https://frozenpond.tistory.com/226">관련 내용(go-proxy)</a>(https://frozenpond.tistory.com/226)</li>
       <li><a href="https://frozenpond.tistory.com/221">관련 내용(go-graphql)</a>(https://frozenpond.tistory.com/221)</li>
     </ul>
   </ul>
 
-  <hr>
+<hr>
+  <h4>🧪 노코드 HTML 공유 플랫폼 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>구성원이 AI로 만든 HTML 대시보드와 도구를 업로드하면 사내에 바로 배포하고 공유할 수 있는 플랫폼 구축</li>
+      <li>HTML 내부 스크립트의 외부 통신을 CSP(connect-src 'none')로 차단하고, 부모 페이지가 중계하는 브리지를 통해서만 사전에 허용된 API(Google Sheets·Drive, Databricks, Athena, Notion, n8n, AI 생성)에 접근하도록 설계하여 자유로운 HTML 작성과 데이터 보안을 함께 확보</li>
+      <li>페이지별 버전 관리와 계정·팀 단위 열람/관리 권한, 시트 행 단위 이메일 필터링으로 데이터 노출 범위 제어</li>
+      <li>Databricks 쿼리는 EXPLAIN 기반 스캔량 추정과 실제 읽은 바이트 검증을 통과해야 스케줄 실행되도록 하고, 결과 캐시로 웨어하우스 부하 최소화</li>
+      <li>AI 생성 및 웹훅 호출에 rate limit과 일일 한도를 적용하고, 페이지·메뉴별 접근 통계 제공</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), graphql, csp, iframe sandbox, google sheets api, databricks, athena, notion api, n8n, openai, gemini</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 MCP 통합 및 사내 AI 플랫폼 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>Jira API 및 자체 백오피스 데이터베이스를 MCP 서버와 통합하여, 실시간으로 사내 데이터를 확인하고 내부 데이터를 조회할 수 있는 환경 구축</li>
+      <li>MCP 인가 스펙(OAuth, RFC 9728 Protected Resource Metadata)에 맞춘 사용자 단위 인증을 구현하고, 환경(alpha, production)과 권한(인증 사용자 전용)별로 도구를 분리</li>
+      <li>MCP의 Tool 정의 시 활용되는 JSON Schema와 Zod 라이브러리 간의 호환성 문제를 해결하기 위해 오픈소스를 커스터마이징하여, 런타임 타입 안정성과 스키마 자동 생성 로직 강화</li>
+      <li>내부 문서를 임베딩하여 적재된 Vector DB와 코사인 유사도(Cosine Similarity) 기반의 탐색 로직을 MCP 서버에 연동하여 LLM 응답의 정확도와 최신성 확보</li>
+      <li>Slack, Notion OAuth를 서버에서 중계하고 토큰을 저장하지 않는 구조로 설계하여, 데스크탑 AI 클라이언트(Electron)의 작업 기록 및 실행을 중계하는 사내 AI 플랫폼 구축</li>
+      <li>provider 자격 증명을 일원화하고 키별 rate limit, 예산, 사용량을 관리하는 LLM 게이트웨이 설계 (AWS Bedrock, Databricks)</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), mcp, zod, json schema, oauth, electron, aws bedrock, databricks, jira mcp sdk, notion mcp sdk</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 FinOps CMDB 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>AWS Tagging API 및 Config를 활용하여 팀별·서비스별 자원 사용량을 분류하고, 비용 트래킹 대시보드 구축</li>
+      <li>DAU, GMV, Request Count와 AWS 비용을 연동하여, 매출 대비 인프라 효율성을 분석하고 비용 최적화(Right-sizing) 포인트 도출</li>
+      <li>프로모션 기간의 선제 증설로 총비용 비교가 어려워 트래픽당 비용(Cost per Traffic) 지표를 정의하고, 빈패킹 개선과 서비스 간 통신을 외부 IP에서 프라이빗 호스팅 영역 내부 레코드로 전환하여 트래픽당 비용 10~20% 이상 절감</li>
+      <li>Slack Bolt를 활용한 비용 이상 징후 알림 및 주간 비용 리포트 자동화로 인프라 관리 운영 공수 절감</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(react), golang, aws, aws config, aws-tagging-api, route53, slack bolt</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 ScaleOps 시스템 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>Kubecost 데이터를 분석하여 CPU/Memory/Pod 수의 적정 수치를 추천(Recommendation)하고, 유휴 시간대 Pod 최소화를 통해 인프라 운영 비용 절감</li>
+      <li>분기·반기 및 정기 프로모션 트래픽을 대비한 예약형 스케일링 정책(Scheduled Scaling) 기능을 구현하여 서비스 가용성 확보</li>
+      <li>Scaling 및 Warm-up 과정에서의 Latency 변화를 모니터링하고, 시스템 안정성을 정량적으로 평가할 수 있는 지표 분석 기능 개발</li>
+      <li>서비스별 통합 모니터링 및 장애 발생 시 원인 분석과 특정 엔드포인트의 확장이 가능한 관리 인터페이스 제공</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(react), golang, gorm, kubecost</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 이벤트 대응 시스템 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>트래픽 발생 후 확장되는 기존 HPA의 지연 문제를 해결하기 위해, Google Sheets/Calendar API를 활용한 이벤트 스케줄 기반의 사전 Scale-out 프로세스 정립</li>
+      <li>운영팀(CRM, 프로모션)이 시트에 입력한 이벤트 데이터를 내부 서비스가 폴링하여 구글 캘린더와 동기화하고, 해당 시점에 맞춰 자동으로 Helm/ArgoCD를 제어하는 자동화 파이프라인 설계</li>
+      <li>대규모 스파이크성 접속 직전 자원을 선제적으로 확보함으로써 서비스 중단 및 레이턴시 급증을 방지</li>
+      <li>Slack 알림 연동을 통해 스케일링 수행 상태를 공유하고, 스케줄링된 작업의 정상 작동 여부를 실시간으로 모니터링</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript, golang, google sheet api, slack, github action, argocd, helm, hpa</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 n8n 워크플로우 자동화 플랫폼 구축</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>사내 업무 자동화용 n8n을 EKS에 직접 구축하고, 공용 인스턴스와 팀 전용 인스턴스(검색, 피플, 채용)를 Terraform 모듈로 설계. 팀 추가는 설정 파일 하나로 끝나도록 구성</li>
+      <li>Queue mode로 Main / Worker / Webhook을 분리하고 외부 Task Runner를 사이드카로 구성하여 실행 안정성 확보. Aurora PostgreSQL은 팀별 DB·스키마·서비스 계정으로, Redis는 팀별 큐 접두어로 격리</li>
+      <li>공용 Slack 앱과 Jira 웹훅 하나로 받은 이벤트를, 해당 트리거를 가진 워크플로의 웹훅으로 원본 서명과 본문 그대로 팬아웃하는 중계 로직 개발. 각 팀이 앱을 따로 만들지 않고 워크플로만 만들면 동작</li>
+      <li>외부에서 들어오는 팀별 웹훅을 사내 서버가 받아 클러스터 내부 팀 인스턴스로 라우팅하고, 채팅 트리거는 사무실 IP만 허용</li>
+      <li>Slack 알림의 워크플로 링크가 실제 소속 팀 인스턴스로 연결되도록 워크플로 ID 기반 리다이렉트 구현</li>
+      <li>파드 IAM 역할로 AWS Bedrock을 호출하는 커스텀 임베딩 노드를 개발하고, Apify 등 커뮤니티 노드를 커스텀 이미지에 포함</li>
+      <li>전 인스턴스의 API 키 발급 감지, 워크플로·자격증명 네이밍 규칙 점검을 매일 Slack으로 리포트하는 거버넌스 자동화</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>n8n, typescript(node), eks, terraform, aurora postgresql, elasticache(redis), aws bedrock, langchain, slack api, jira webhook</li>
+    </ul>
+  </ul>
+
+<hr>
   <h4>🧪 로그관제 시스템(EFK) 구축</h4>
   <ul class="my__list">
-    </li>🔑 상세설명 </li>
+    <li>🔑 상세설명</li>
     <ul>
       <li>대규모 클러스터에서 발생하는 로그 데이터의 유실 없는 수집과 실시간 분석, 그리고 장기 보관을 위한 저비용·고효율 데이터 파이프라인 구축</li>
-      <li>고비용의 실시간 스토리지 점유율을 낮추기 위해 수집-분석-보관 계층을 분리하고, Hot/Warm/Cold 스토리지 전략을 도입하여 운영 비용 개선 </li>
+      <li>고비용의 실시간 스토리지 점유율을 낮추기 위해 수집-분석-보관 계층을 분리하고, Hot/Warm/Cold 스토리지 전략을 도입하여 운영 비용 개선</li>
       <li>Fluent Bit와 Kinesis Firehose를 결합하여 트래픽 스파이크 시 발생하던 로그 유실 문제를 해결하고, 백프레셔(Backpressure) 제어를 통해 데이터 정합성 확보</li>
       <li>S3와 Athena를 연동한 로그 데이터 레이크를 구축하고, 파티셔닝 배치 시스템을 구현하여 대용량 로그의 장기 보관 및 효율적인 쿼리 성능 확보</li>
       <li>Terraform을 사용하여 전체 로깅 아키텍처를 코드화함으로써 안정적인 인프라 프로비저닝과 환경 일관성 유지</li>
     </ul>
-    </li>🔧 사용기술 </li>
+    <li>🔧 사용기술</li>
     <ul>
       <li>EKS, fluent bit, kinesis firehose, elasticsearch, kibana, cloudwatch, lambda, s3, athena, golang, terraform</li>
       <li><a href="https://frozenpond.tistory.com/146">관련 내용(EFK)</a>(https://frozenpond.tistory.com/146)</li>
-      <li><a href="https://frozenpond.tistory.com/category/elastic%20search">관련 내용(elasticsearch)</a>(https://frozenpond.tistory.com/146)</li>
+      <li><a href="https://frozenpond.tistory.com/category/elastic%20search">관련 내용(elasticsearch)</a>(https://frozenpond.tistory.com/category/elastic%20search)</li>
     </ul>
   </ul>
 
-  <h4>🧪 근태 관리 시스템 개발 </h4>
+<hr>
+  <h4>🧪 테스트 자동화 플랫폼 개발</h4>
   <ul class="my__list">
-    </li>🔑 상세설명 </li>
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>Bitrise Webhook을 활용하여 빌드 완료 시 앱 아티팩트(.apk, .ipa)를 AWS Device Farm으로 자동 업로드하는 파이프라인을 구축하여 수동 작업 리소스 제거</li>
+      <li>GitHub API를 연동하여 특정 브랜치 및 커밋 데이터와 테스트 패키지를 매핑하고, 테스트 시점의 환경을 재현 및 추적 가능하도록 구현</li>
+      <li>로컬 실행 환경의 의존성을 제거하고 클라우드 기반 디바이스 팜으로 이전하여 테스트 성공률을 높였으며, 디바이스별 실행 로그 및 영상 기록을 대시보드 형태로 제공하여 디버깅 효율성 제공</li>
+      <li>Python 기반 테스트 패키지의 동적 설정 주입 로직을 시스템화하여, 코드 변경 없이도 다양한 테스트 시나리오를 즉각적으로 적용할 수 있는 유연한 테스트 환경 구축</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), bitrise, devicefarm, github, appium</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 Uptime 분석 시스템 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>Headless Browser를 활용하여 실제 사용자 로그인 및 서비스 이용 과정을 시뮬레이션하고, 구간별 API 레이턴시 및 응답 유효성(Validation)을 체크하여 서비스 품질 확보</li>
+      <li>DFS를 통해 페이지 내부 링크와 리소스를 자동 크롤링하고, 동적 URL 및 GraphQL Endpoint와 Variables(Payload)를 자동으로 추출하여 모니터링 대상 체계화</li>
+      <li>수집된 데이터를 바탕으로 서비스별 가동률(Uptime) 및 응답 속도 트렌드를 시각화하여, 장애 발생 전 선제적인 성능 저하 감지 체계 마련</li>
+      <li>수동으로 등록하기 어려운 수많은 API 접점들을 자동 탐색 환경으로 통합하여 모니터링 운영 공수 절감</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(react, node), Playwright (Browser Crawling)</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 Kafka 데드레터 시스템 유지보수 및 개선</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>여러 서비스의 Kafka 컨슈머·프로듀서 처리 실패 메시지를 수집해 관리하는 사내 데드레터 시스템 유지보수 담당</li>
+      <li>서비스별 Kafka 컨슈머 모듈과 데드레터 발행 흐름을 분석하여, 수집(DLQ 토픽) → 저장(MySQL) → 재발행 → 주기적 자동 재처리로 이어지는 전체 파이프라인 운영</li>
+      <li>미처리 데드레터를 토픽·컨슈머 그룹·서비스 단위로 집계해 담당 팀 채널로 매일 알리는 기능을 추가하여, 방치되던 실패 메시지의 처리 책임을 팀 단위로 명확화</li>
+      <li>서비스 엔드포인트와 담당 팀 매핑, 조회 인덱스 추가 및 엔드포인트 수정 시 값이 잘못 저장되던 버그 수정</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), kafka(msk), mysql, k8s cronjob, slack api</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 근태 관리 시스템 개발</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
     <ul>
       <li>사무실 출입 게이트의 사원증 태그 이벤트를 실시간으로 수집하고, 이를 기반으로 개별 구성원의 출퇴근 기록 및 법정 근무시간을 체계적으로 관리하는 자동화 솔루션 개발</li>
-      <li>하드웨어 게이트에서 발생하는 사원증 태그 이벤트를 수집하여 누락 없는 실시간 출입 로그 적재 시스템 구현 </li>
+      <li>하드웨어 게이트에서 발생하는 사원증 태그 이벤트를 수집하여 누락 없는 실시간 출입 로그 적재 시스템 구현</li>
       <li>유연근무제 정책에 대응할 수 있도록, 일별·주간·월간 누적 근무시간을 자동으로 산출하고 시각화하는 관리 인터페이스 제공</li>
-      <li>수동으로 관리되던 근태 기록을 시스템화하여 관리 공수를 대폭 절감하고, 구성원 스스로 본인의 근무 현황을 실시간으로 확인하여 자율적인 시간 관리가 가능한 환경 조성</li>
+      <li>수동으로 관리되던 근태 기록을 시스템화하여 관리 공수를 절감하고, 구성원 스스로 본인의 근무 현황을 실시간으로 확인하여 자율적인 시간 관리가 가능한 환경 조성</li>
     </ul>
-    </li>🔧 사용기술 </li>
+    <li>🔧 사용기술</li>
     <ul>
       <li>typescript(react, node), windows os</li>
     </ul>
   </ul>
 
-  <h4>🧪 전사 회의 관리 시스템 개발 </h4>
+<hr>
+  <h4>🧪 전사 회의 관리 시스템 개발</h4>
   <ul class="my__list">
-    </li>🔑 상세설명 </li>
+    <li>🔑 상세설명</li>
     <ul>
       <li>Google API의 프로젝트별 스로틀링(Throttling) 제한을 극복하기 위해, Calendar Hook 기반의 실시간 동기화 로직을 구현하고 회의 데이터를 RDB에 내재화하여 데이터 접근 속도 및 안정성 개선</li>
-      <li>특정 기간 내 참여자들의 가용 시간과 필터링된 회의실 조건(규모, 화상 장비 유무 등)을 교차 분석하여 최적의 회의 시간을 탐색하는 자동화 알고리즘 개발 </li>
+      <li>특정 기간 내 참여자들의 가용 시간과 필터링된 회의실 조건(규모, 화상 장비 유무 등)을 교차 분석하여 최적의 회의 시간을 탐색하는 자동화 알고리즘 개발</li>
       <li>회의 생성/변경/삭제 시 즉각적인 알림은 물론, 지정 시간 기반의 일일 회의 요약 및 시작 전 리마인드 알림을 제공하여 전사 협업 효율성 제고</li>
       <li>각 회의실의 장비 현황과 위치 정보를 시각화하여, 회의 성격에 맞는 적절한 공간 선택이 가능하도록 인터페이스(React) 구축</li>
     </ul>
-    </li>🔧 사용기술 </li>
+    <li>🔧 사용기술</li>
     <ul>
       <li>typescript(react, node), google OAuth 2, google calendar api</li>
-      <li>홍보자료(https://www.linkedin.com/posts/kakaostyle_tcutcusnyswmtnksue-qwssak-activity-7396836010208186368-F4ZB)</li>
+      <li><a href="https://www.linkedin.com/posts/kakaostyle_tcutcusnyswmtnksue-qwssak-activity-7396836010208186368-F4ZB">홍보자료</a></li>
     </ul>
   </ul>
 
