@@ -24,7 +24,7 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
 
 
 <div class="my__contents">
-  담당업무: sre팀에서 ci,cd 및 dev툴 개발, 로그 관제 시스템 구축, finops, scaleops, uptime 프로젝트를 진행했고, 인하우스 시스템 개발팀과 AX추진팀에서 html 공유 플랫폼, mcp, 사내 AI 데스크탑 앱, 업무 위키, n8n 등 사내 AI 업무 자동화 프로젝트를 진행하고 있습니다. 프로젝트 상세 설명은 아래와 같습니다.
+  담당업무: sre팀에서 ci,cd 및 dev툴 개발, 로그 관제 시스템 구축, finops, scaleops, uptime 프로젝트와 장애 대응, 프로모션 용량 관리를 담당했고, 인하우스 시스템 개발팀과 AX추진팀에서 html 공유 플랫폼, 스펙허브, mcp, 사내 AI 데스크탑 앱, 업무 위키, n8n 등 사내 AI 업무 자동화 프로젝트를 진행하고 있습니다. 프로젝트 상세 설명은 아래와 같습니다.
 </div>
 <br>
 
@@ -41,7 +41,7 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>스테이징이 아닌 개발환경에서 QA를 진행할 수 있도록 하여, 팀마다 스테이징 순서를 기다리며 발생하던 QA 및 배포 병목 개선</li>
       <li>스테이징을 쓰지 못해 급한 배포가 검증 없이 나갔다가 롤백되는 상황을 줄여 서비스 안정성에 기여</li>
       <li>누적 2,000개 이상의 환경이 생성되며 전사 개발 조직의 기본 개발·QA 환경으로 사용</li>
-      <li>만료일 기반 자동 삭제, 야간·주말 자동 종료, 팀별 사용량 대시보드로 개발환경 비용 관리</li>
+      <li>ECS 기반의 기존 개발환경을 EKS로 이전하여 월 1만 달러 이상의 비용을 절감하고, 이후 미사용 환경 종료와 ARM 전환, 리소스 조정으로 개발환경 비용을 30% 이상 추가 절감</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
@@ -61,10 +61,28 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>HTML에서 데이터 웨어하우스를 직접 질의할 수 있도록 하여, 사업부 등 비개발 조직이 실시간 지표를 활용한 대시보드를 스스로 구축</li>
       <li>지표 성격에 맞게 선택할 수 있는 다양한 캐싱 정책을 제공하여, 실적과 가격열위율 등 주요 지표를 상시 관리하는 데 활용되며 비즈니스 성장에 기여</li>
       <li>계정·팀 단위 열람 권한과 버전 관리를 제공하여, 민감한 지표도 필요한 구성원에게만 공유</li>
+      <li>비개발자 대상 실습 세션을 여러 차례 운영하고, 신청이 많아 직무별 맞춤 세션(5개 조, 56명)을 추가로 진행</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
       <li>typescript(node, react), graphql, csp, iframe sandbox, google sheets api, databricks, athena, notion api, n8n, openai, gemini</li>
+    </ul>
+  </ul>
+
+<hr>
+  <h4>🧪 스펙허브 개발 (진행 중)</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>코드는 계속 바뀌는데 정책과 스펙 문서는 갱신되지 않는 문제를 해결하기 위해, 소스코드를 근거로 도메인별 스펙 문서를 생성하고 최신 상태로 유지하는 플랫폼 개발</li>
+      <li>여러 저장소에 흩어진 코드를 주문, 쿠폰, 장바구니, 상품 같은 도메인 단위로 묶어, 기획자와 운영자가 읽는 설명과 개발자용 스펙을 하나의 문서로 제공</li>
+      <li>코드 PR이 머지되면 영향을 받는 도메인을 찾아 바뀐 부분의 문서만 다시 작성하고, 새로 생긴 코드가 어느 도메인에 속하는지도 판정하여 제안</li>
+      <li>AI가 쓴 문서는 PR로 올라와 담당자가 승인한 것만 위키와 Notion에 반영되도록 하여 문서의 신뢰성 확보</li>
+      <li>모델이 한 번에 읽을 수 없는 큰 코드는 나누어 작성한 뒤 합치고, 문서 생성은 별도 작업으로 분리하여 동시에 많은 변경이 들어와도 안정적으로 처리</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>typescript(node, react), graphql, llm, github app, kubernetes job, notion api</li>
     </ul>
   </ul>
 
@@ -132,12 +150,29 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
   </ul>
 
 <hr>
+  <h4>🧪 장애 대응 및 대형 프로모션 용량 관리</h4>
+  <ul class="my__list">
+    <li>🔑 상세설명</li>
+    <ul>
+      <li>블랙프라이데이, 봄·가을 프로모션 등 대형 행사의 서비스별 트래픽과 리소스 사용량을 분석하여 평시·이벤트 pod 수량을 산정하고, 행사 기간 온콜과 실시간 모니터링 담당</li>
+      <li>평균 CPU가 증설 기준에 도달하기 전에 pod이 먼저 종료되어 자동 증설이 동작하지 않던 원인을 찾아, 전체 서비스의 증설 기준을 조사하고 조정</li>
+      <li>이벤트 시작 직후 순간 트래픽으로 발생한 장애의 원인을 분석해 관련 팀과 증설안을 확정하고, 다음 날 같은 규모의 이벤트를 장애 없이 운영</li>
+      <li>메모리 부족으로 인한 pod 종료가 서비스가 아닌 사이드카에서도 발생하는 것을 찾아 공유하고, 담당 팀과 협의해 이벤트 수량과 리소스 조정</li>
+    </ul>
+    <li>🔧 사용기술</li>
+    <ul>
+      <li>eks, hpa, argocd, helm, datadog, aws</li>
+    </ul>
+  </ul>
+
+<hr>
   <h4>🧪 FinOps CMDB 개발</h4>
   <ul class="my__list">
     <li>🔑 상세설명</li>
     <ul>
       <li>AWS Tagging API 및 Config를 활용하여 팀별·서비스별 자원 사용량을 분류하고, 비용 트래킹 대시보드 구축</li>
       <li>DAU, GMV, Request Count와 AWS 비용을 연동하여, 매출 대비 인프라 효율성을 분석하고 비용 최적화(Right-sizing) 포인트 도출</li>
+      <li>담당 팀을 알 수 없던 자원 7,800건을 찾아내고 자동 태깅 배치를 개발하여 비용 집계의 정확도 개선</li>
       <li>Slack Bolt를 활용한 비용 이상 징후 알림 및 주간 비용 리포트 자동화로 인프라 관리 운영 공수 절감</li>
     </ul>
     <li>🔧 사용기술</li>
@@ -171,6 +206,7 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>운영팀(CRM, 프로모션)이 시트에 입력한 이벤트 데이터를 내부 서비스가 폴링하여 구글 캘린더와 동기화하고, 해당 시점에 맞춰 자동으로 Helm/ArgoCD를 제어하는 자동화 파이프라인 설계</li>
       <li>대규모 스파이크성 접속 직전 자원을 선제적으로 확보함으로써 서비스 중단 및 레이턴시 급증을 방지</li>
       <li>Slack 알림 연동을 통해 스케일링 수행 상태를 공유하고, 스케줄링된 작업의 정상 작동 여부를 실시간으로 모니터링</li>
+      <li>Slack에서 바로 긴급 증설을 실행하고, 복구되지 않은 서비스를 찾아 버튼으로 되돌리는 기능 개발</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
@@ -260,35 +296,30 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
   </ul>
 
 <hr>
-  <h4>🧪 근태 관리 시스템 개발</h4>
+  <h4>🧪 사내 업무 시스템 개발</h4>
   <ul class="my__list">
     <li>🔑 상세설명</li>
     <ul>
-      <li>사무실 출입 게이트의 사원증 태그 이벤트를 실시간으로 수집하고, 이를 기반으로 개별 구성원의 출퇴근 기록 및 법정 근무시간을 체계적으로 관리하는 자동화 솔루션 개발</li>
-      <li>하드웨어 게이트에서 발생하는 사원증 태그 이벤트를 수집하여 누락 없는 실시간 출입 로그 적재 시스템 구현</li>
-      <li>유연근무제 정책에 대응할 수 있도록, 일별·주간·월간 누적 근무시간을 자동으로 산출하고 시각화하는 관리 인터페이스 제공</li>
-      <li>수동으로 관리되던 근태 기록을 시스템화하여 관리 공수를 절감하고, 구성원 스스로 본인의 근무 현황을 실시간으로 확인하여 자율적인 시간 관리가 가능한 환경 조성</li>
+      <li>근태 관리: 사원증 출입 기록을 실시간으로 수집하여 유연근무제에 맞게 근무시간을 자동 집계하고, 구성원이 본인의 근무 현황을 직접 확인할 수 있도록 제공</li>
+      <li>회의 관리: 참여자의 가용 시간과 회의실 조건을 함께 분석해 회의 시간을 추천하고, 회의 요약과 리마인드 알림 제공. Google Calendar 데이터를 실시간 동기화하여 API 호출 제한 문제 해결</li>
+      <li>휴가 연동: e-HR에서 승인된 휴가를 Google Calendar와 Slack 상태에 자동으로 반영</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
-      <li>typescript(react, node), windows os</li>
+      <li>typescript(react, node), google calendar api, slack api</li>
+      <li><a href="https://www.linkedin.com/posts/kakaostyle_tcutcusnyswmtnksue-qwssak-activity-7396836010208186368-F4ZB">홍보자료</a></li>
     </ul>
   </ul>
 
 <hr>
-  <h4>🧪 전사 회의 관리 시스템 개발</h4>
+  <h4>🧪 그 외</h4>
   <ul class="my__list">
-    <li>🔑 상세설명</li>
     <ul>
-      <li>Google API의 프로젝트별 스로틀링(Throttling) 제한을 극복하기 위해, Calendar Hook 기반의 실시간 동기화 로직을 구현하고 회의 데이터를 RDB에 내재화하여 데이터 접근 속도 및 안정성 개선</li>
-      <li>특정 기간 내 참여자들의 가용 시간과 필터링된 회의실 조건(규모, 화상 장비 유무 등)을 교차 분석하여 최적의 회의 시간을 탐색하는 자동화 알고리즘 개발</li>
-      <li>회의 생성/변경/삭제 시 즉각적인 알림은 물론, 지정 시간 기반의 일일 회의 요약 및 시작 전 리마인드 알림을 제공하여 전사 협업 효율성 제고</li>
-      <li>각 회의실의 장비 현황과 위치 정보를 시각화하여, 회의 성격에 맞는 적절한 공간 선택이 가능하도록 인터페이스(React) 구축</li>
-    </ul>
-    <li>🔧 사용기술</li>
-    <ul>
-      <li>typescript(react, node), google OAuth 2, google calendar api</li>
-      <li><a href="https://www.linkedin.com/posts/kakaostyle_tcutcusnyswmtnksue-qwssak-activity-7396836010208186368-F4ZB">홍보자료</a></li>
+      <li>사내 플랫폼 장애 원인 분석 및 Datadog 모니터링 구축, 서버 확장</li>
+      <li>AWS Cognito에 남은 퇴사자 계정 탐지 및 권한 회수 알림</li>
+      <li>PagerDuty 온콜 담당자와 Slack 멘션 그룹 동기화</li>
+      <li>로그 시스템 접근 인증 적용 (keycloak)</li>
+      <li>MSK 클러스터 인스턴스 축소 및 ARM 전환</li>
     </ul>
   </ul>
 
