@@ -38,7 +38,9 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>직접 구현한 Go Proxy Pod을 통해, 현재 Namespace에 배포된 서비스는 클러스터 내부 Service로 호출하고, 없는 서비스는 공유 스테이징 환경으로 Bypass 하는 동적 라우팅 로직 설계</li>
       <li>서비스가 환경 이름으로 내부 호출 도메인을 구성하고 와일드카드 DNS와 Proxy가 이를 라우팅하도록 하여, 서비스 간 내부 호출까지 환경별로 격리</li>
       <li>client-go로 ArgoCD Application을 직접 생성하여, 개발자가 웹에서 전용 환경을 만들고 CI/CD(GitHub Actions, ArgoCD)와 연동할 수 있는 인터페이스 구축</li>
-      <li>누적 2,000개 이상의 환경 생성, 상시 약 100개 환경 운영. 공유 스테이징을 시간표로 점유하던 구조를 없애 급한 배포도 QA를 거칠 수 있도록 개선</li>
+      <li>스테이징이 아닌 개발환경에서 QA를 진행할 수 있도록 하여, 팀마다 스테이징 순서를 기다리며 발생하던 QA 및 배포 병목 개선</li>
+      <li>스테이징을 쓰지 못해 급한 배포가 검증 없이 나갔다가 롤백되는 상황을 줄여 서비스 안정성에 기여</li>
+      <li>누적 2,000개 이상의 환경이 생성되며 전사 개발 조직의 기본 개발·QA 환경으로 사용</li>
       <li>만료일 기반 자동 삭제, 야간·주말 자동 종료, 팀별 사용량 대시보드로 개발환경 비용 관리</li>
     </ul>
     <li>🔧 사용기술</li>
@@ -54,11 +56,11 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
   <ul class="my__list">
     <li>🔑 상세설명</li>
     <ul>
-      <li>구성원이 AI로 만든 HTML 대시보드와 도구를 업로드하면 사내에 바로 배포하고 공유할 수 있는 플랫폼 구축</li>
-      <li>HTML 내부 스크립트의 외부 통신을 CSP(connect-src 'none')로 차단하고, 부모 페이지가 중계하는 브리지를 통해서만 사전에 허용된 API(Google Sheets·Drive, Databricks, Athena, Notion, n8n, AI 생성)에 접근하도록 설계하여 자유로운 HTML 작성과 데이터 보안을 함께 확보</li>
-      <li>페이지별 버전 관리와 계정·팀 단위 열람/관리 권한, 시트 행 단위 이메일 필터링으로 데이터 노출 범위 제어</li>
-      <li>Databricks 쿼리는 EXPLAIN 기반 스캔량 추정과 실제 읽은 바이트 검증을 통과해야 스케줄 실행되도록 하고, 결과 캐시로 웨어하우스 부하 최소화</li>
-      <li>AI 생성 및 웹훅 호출에 rate limit과 일일 한도를 적용하고, 페이지·메뉴별 접근 통계 제공</li>
+      <li>구성원이 AI로 만든 HTML을 업로드하면 사내 웹에서 바로 렌더링되어, 별도 서버나 배포 과정 없이 대시보드와 업무 도구로 사용하고 공유할 수 있는 플랫폼 구축</li>
+      <li>HTML 내부 스크립트의 외부 통신을 CSP로 차단하고, 부모 페이지가 중계하는 브리지를 통해서만 사전에 허용된 API에 접근하도록 설계하여 자유로운 HTML 작성과 데이터 보안을 함께 확보</li>
+      <li>HTML에서 데이터 웨어하우스를 직접 질의할 수 있도록 하여, 사업부 등 비개발 조직이 실시간 지표를 활용한 대시보드를 스스로 구축</li>
+      <li>지표 성격에 맞게 선택할 수 있는 다양한 캐싱 정책을 제공하여, 실적과 가격열위율 등 주요 지표를 상시 관리하는 데 활용되며 비즈니스 성장에 기여</li>
+      <li>계정·팀 단위 열람 권한과 버전 관리를 제공하여, 민감한 지표도 필요한 구성원에게만 공유</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
@@ -75,11 +77,10 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>MCP 인가 스펙(OAuth, RFC 9728)에 맞춘 사용자 단위 인증을 팀으로 적용하고, 환경(alpha, production)과 권한(인증 사용자 전용)별로 도구를 분리</li>
       <li>MCP의 Tool 정의 시 활용되는 JSON Schema와 Zod 라이브러리 간의 호환성 문제를 해결하기 위해 오픈소스를 커스터마이징하여, 런타임 타입 안정성과 스키마 자동 생성 로직 강화</li>
       <li>내부 문서를 임베딩하여 적재된 Vector DB와 코사인 유사도(Cosine Similarity) 기반의 탐색 로직을 MCP 서버에 연동하여 LLM 응답의 정확도와 최신성 확보</li>
-      <li>provider 자격 증명을 일원화하고 키별 rate limit, 예산, 사용량을 관리하는 LLM 게이트웨이 설계 참여 (AWS Bedrock, Databricks)</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
-      <li>typescript(node, react), mcp, zod, json schema, oauth, aws bedrock, databricks, jira mcp sdk, notion mcp sdk</li>
+      <li>typescript(node, react), mcp, zod, json schema, oauth, jira mcp sdk, notion mcp sdk</li>
     </ul>
   </ul>
 
@@ -88,16 +89,14 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
   <ul class="my__list">
     <li>🔑 상세설명</li>
     <ul>
-      <li>외부 AI 브라우저는 로그인된 사내 시스템의 화면과 데이터를 회사가 통제할 수 없다는 보안 문제가 있어, 이를 대체하는 사내 AI 데스크탑 앱을 팀으로 설계·개발</li>
-      <li>AI가 평소 쓰는 브라우저와 분리된 전용 세션에서 웹을 조작하고, 허용된 도구만 사용하며, 되돌릴 수 없는 동작은 사용자 확인을 거치고 비밀번호는 입력하지 않도록 구성</li>
-      <li>Jira, Slack, Notion, 캘린더, Databricks 등 사내 도구를 연결하여 화면 조작보다 API를 우선 사용해 업무를 처리</li>
-      <li>AI 작업을 서버에 기록하고 WebSocket으로 각 기기에 실행을 중계하는 구조에서, 대화 저장 범위와 도구 허용 정책을 함께 설계</li>
-      <li>Slack, Notion OAuth는 서버가 중계하되 토큰은 서버에 저장하지 않는 구조로 구성</li>
-      <li>업무 위키를 앱에 통합하여, 로컬에서 업무 기록을 정리하고 대화로 수정한 뒤 팀 위키에 공유하는 기능 개발</li>
+      <li>외부 AI 브라우저 사용 시 사내 시스템의 화면과 데이터가 외부로 전달되는 보안 문제를 해결하기 위해, 이를 대체하는 사내 AI 데스크탑 앱 개발</li>
+      <li>개인 브라우저와 분리된 세션에서 허용된 도구만 사용하도록 제한하고, 결재나 메시지 발송 등 되돌리기 어려운 작업은 사용자 승인 후 실행</li>
+      <li>Jira, Slack, Notion, 캘린더, Databricks 등 사내에서 쓰는 도구를 연동하여 여러 시스템에 걸친 업무를 한 곳에서 처리</li>
+      <li>WebSocket 기반으로 서버와 각 기기를 연결해 AI 작업을 실행하고 기록하는 구조 설계, 대화 저장 범위 및 도구 허용 정책 수립</li>
     </ul>
     <li>🔧 사용기술</li>
     <ul>
-      <li>typescript(node, react), electron, websocket, oauth, claude code, mcp</li>
+      <li>typescript(node, react), electron, websocket, claude code, mcp</li>
     </ul>
   </ul>
 
@@ -124,8 +123,6 @@ Java, Go, TypeScript, Python으로 백엔드를 개발해 왔고, Vue/React 웹 
       <li>Slack, Notion, 캘린더, Jira, GitHub에 흩어진 업무 흔적을 Claude 스킬이 모아 업무·대상·결정·반복 업무로 정리</li>
       <li>쌓인 기록을 바탕으로 반복 업무의 자동화 후보 추천, 과거 결정과 근거를 바탕으로 한 결정 추천을 목표로 함</li>
       <li>팀의 진행 상황과 결정 이력이 위키에 남아 있어, 리더가 현황 파악을 위해 보고 회의를 따로 열거나 담당자에게 일일이 묻지 않아도 되도록 하는 것을 지향</li>
-      <li>개인 기록은 각자의 로컬에 두고, 사용자가 고른 업무만 데스크탑 앱을 통해 서버의 팀 위키로 올리는 구조로 설계</li>
-      <li>스킬이 반영 내용을 결정하고 서버는 형식 검증과 함께 스킬이 읽은 뒤 팀 위키가 바뀌었는지 확인하여, 팀 단위 락과 하나의 트랜잭션 안에서 모두 통과했을 때만 반영 (실패 시 아무것도 남기지 않음)</li>
       <li>여러 이름으로 갈라진 같은 대상을 관리자가 합칠 수 있는 병합 기능과 반영 이력 제공</li>
     </ul>
     <li>🔧 사용기술</li>
